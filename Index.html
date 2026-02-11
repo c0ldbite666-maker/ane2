@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сюрприз для Аня 💖</title>
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:linear-gradient(-45deg,#ff758c,#ff7eb3,#fad0c4,#ff9a9e);
+  background-size:400% 400%;
+  animation:grad 12s ease infinite;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+@keyframes grad{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.box{
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(12px);
+  padding:20px;
+  border-radius:20px;
+  max-width:380px;
+  width:90%;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  position:relative;
+  transition:0.5s;
+}
+
+.hidden{display:none;}
+
+button{
+  margin:5px;
+  padding:10px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+button:hover{transform:scale(1.1);}
+.yes{background:#ff2e63;color:white;}
+.no{background:white;color:#ff2e63;position:absolute;}
+
+img.character{
+  width:150px;
+  border-radius:15px;
+  margin:10px auto;
+}
+
+/* милое завершение */
+.pulse{
+  animation:pulseText 1s ease infinite alternate;
+}
+
+@keyframes pulseText{
+  0%{transform:scale(1);}
+  100%{transform:scale(1.2);}
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="scene1">
+  <h2>Привет, Аня! 💖</h2>
+  <p>Хочешь подарок?</p>
+  <button class="yes" onclick="nextScene1()">Хочу 💕</button>
+  <button class="no" id="noBtn">Неа</button>
+</div>
+
+<div class="box hidden" id="scene2">
+  <h2>Ищу подарок для тебя…</h2>
+  <img class="character" src="character1.png" alt="Персонаж">
+  <button class="yes" onclick="nextScene3()">Продолжить</button>
+</div>
+
+<div class="box hidden" id="scene3">
+  <h2>Получи комплименты!</h2>
+  <p id="complimentText">Нажми кнопку, чтобы получить первый комплимент ✨</p>
+  <button class="yes" id="complimentBtn" onclick="nextCompliment()">Получить комплимент 💖</button>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  const x=Math.random()*200-100;
+  const y=Math.random()*100-50;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+// Сцена 1 → сцена 2
+function nextScene1(){
+  document.getElementById("scene1").classList.add("hidden");
+  document.getElementById("scene2").classList.remove("hidden");
+}
+
+// Сцена 2 → сцена 3
+function nextScene3(){
+  document.getElementById("scene2").classList.add("hidden");
+  document.getElementById("scene3").classList.remove("hidden");
+}
+
+// Генератор комплиментов
+const compliments=[
+  "Ты самая красивая 🌸",
+  "С тобой мир ярче 💖",
+  "Твоя улыбка светит ☀️",
+  "Ты делаешь меня счастливым 😍",
+  "С тобой хочу быть всегда 💞"
+];
+let compIndex=0;
+function nextCompliment(){
+  const text=document.getElementById("complimentText");
+  const btn=document.getElementById("complimentBtn");
+  if(compIndex<compliments.length){
+    text.innerText=compliments[compIndex];
+    compIndex++;
+    if(compIndex===compliments.length){
+      // Милое завершение
+      text.innerText="✨ Ты получила все комплименты! 💖";
+      text.classList.add("pulse");
+      btn.style.display="none"; // кнопка исчезает
+    }
+  }
+}
+</script>
+
+</body>
+</html>
